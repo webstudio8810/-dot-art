@@ -1,0 +1,721 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+
+<title>Krishna Web Studio - Dot Art</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 25px 12px;
+    border-bottom: 1px solid #333;
+}
+
+header h1 {
+    color: #d4af37;
+    font-size: clamp(22px, 5vw, 32px);
+}
+
+header p {
+    color: #aaa;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.container {
+    width: min(650px, 100%);
+    margin: auto;
+    padding: 18px;
+}
+
+.panel {
+    background: #1c1c1c;
+    padding: 18px;
+    border: 1px solid #383838;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+h2 {
+    color: #d4af37;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.upload-area {
+    border: 2px dashed #d4af37;
+    border-radius: 12px;
+    padding: 22px 12px;
+    text-align: center;
+}
+
+.upload-area input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: #292929;
+    border-radius: 8px;
+}
+
+#photoInfo {
+    font-size: 12px;
+    color: #d4af37;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+#preview {
+    display: none;
+    max-width: 100%;
+    max-height: 300px;
+    margin: 15px auto 0;
+    border-radius: 8px;
+    object-fit: contain;
+    background: white;
+}
+
+.control {
+    margin-top: 18px;
+}
+
+.control label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.control span {
+    color: #d4af37;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #d4af37;
+    min-height: 25px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    margin-top: 15px;
+    background: #d4af37;
+    color: #111;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.download-btn {
+    background: #23864a;
+    color: white;
+}
+
+.canvas-wrap {
+    width: 100%;
+    overflow: auto;
+    background: #292929;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: auto;
+    background: white;
+}
+
+#status {
+    color: #d4af37;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+#downloadSettings {
+    display: none;
+    background: #292929;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+#downloadSettings h3 {
+    color: #d4af37;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    background: #171717;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 22px 10px;
+    font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>KRISHNA WEB STUDIO</h1>
+    <p>PHOTO TO DOT ART MAKER</p>
+</header>
+
+<div class="container">
+
+    <!-- PHOTO UPLOAD -->
+    <div class="panel">
+
+        <h2>Upload Your Photo</h2>
+
+        <div class="upload-area">
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+            >
+
+            <div id="photoInfo">
+                No photo selected
+            </div>
+
+            <img id="preview" alt="Photo Preview">
+
+        </div>
+
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="panel">
+
+        <h2>Customize Your Dot Art</h2>
+
+        <div class="control">
+            <label>
+                Dot Size
+                <span id="sizeValue">6</span>
+            </label>
+            <input type="range" id="dotSize"
+                min="2" max="20" value="6">
+        </div>
+
+        <div class="control">
+            <label>
+                Dot Spacing
+                <span id="spaceValue">10</span>
+            </label>
+            <input type="range" id="spacing"
+                min="2" max="30" value="10">
+        </div>
+
+        <div class="control">
+            <label>
+                Brightness
+                <span id="brightValue">100</span>
+            </label>
+            <input type="range" id="brightness"
+                min="50" max="150" value="100">
+        </div>
+
+        <div class="control">
+            <label>
+                Contrast
+                <span id="contrastValue">100</span>
+            </label>
+            <input type="range" id="contrast"
+                min="50" max="180" value="100">
+        </div>
+
+        <button id="createBtn" disabled>
+            CREATE DOT ART
+        </button>
+
+        <div id="status">
+            Please upload a photo first.
+        </div>
+
+    </div>
+
+    <!-- ARTWORK -->
+    <div class="panel">
+
+        <h2>Your Dot Art</h2>
+
+        <div class="canvas-wrap">
+            <canvas id="artCanvas"
+                width="500" height="500"></canvas>
+        </div>
+
+        <button class="download-btn" id="downloadBtn" disabled>
+            DOWNLOAD PHOTO
+        </button>
+
+        <!-- PIXEL OPTIONS APPEAR AFTER DOWNLOAD CLICK -->
+        <div id="downloadSettings">
+
+            <h3>Select Download Resolution</h3>
+
+            <select id="resolution">
+                <option value="1000">1000 Pixels</option>
+                <option value="2000">2000 Pixels</option>
+                <option value="3000">3000 Pixels</option>
+                <option value="original">Original Resolution (Max 3000 px)</option>
+            </select>
+
+            <p style="font-size:12px;color:#aaa;margin-top:10px;">
+                Choose the maximum size of the longer side.
+                The other side will keep the photo's proportions.
+            </p>
+
+            <button id="confirmDownload">
+                DOWNLOAD PNG
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Krishna Web Studio
+    <br><br>
+    All Rights Reserved
+</footer>
+
+
+<script>
+
+const photoInput = document.getElementById("photoInput");
+const preview = document.getElementById("preview");
+const photoInfo = document.getElementById("photoInfo");
+
+const canvas = document.getElementById("artCanvas");
+const ctx = canvas.getContext("2d");
+
+const createBtn = document.getElementById("createBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+
+const settingsBox = document.getElementById("downloadSettings");
+const resolution = document.getElementById("resolution");
+
+const dotSize = document.getElementById("dotSize");
+const spacing = document.getElementById("spacing");
+const brightness = document.getElementById("brightness");
+const contrast = document.getElementById("contrast");
+
+const statusText = document.getElementById("status");
+
+let originalImage = null;
+let artworkReady = false;
+let renderTimer = null;
+
+
+// PHOTO UPLOAD
+photoInput.addEventListener("change", function(e) {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    statusText.textContent = "Loading photo...";
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            originalImage = img;
+
+            preview.src = event.target.result;
+            preview.style.display = "block";
+
+            photoInfo.textContent =
+                "Original Size: " +
+                img.naturalWidth + " × " +
+                img.naturalHeight + " pixels";
+
+            createBtn.disabled = false;
+            downloadBtn.disabled = true;
+
+            artworkReady = false;
+            settingsBox.style.display = "none";
+
+            // Automatically create artwork after upload
+            createArt();
+
+        };
+
+        img.onerror = function() {
+            statusText.textContent = "Unable to load image.";
+        };
+
+        img.src = event.target.result;
+
+    };
+
+    reader.onerror = function() {
+        statusText.textContent = "Could not read photo.";
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// SETTINGS LABELS
+function updateLabels() {
+
+    document.getElementById("sizeValue").textContent =
+        dotSize.value;
+
+    document.getElementById("spaceValue").textContent =
+        spacing.value;
+
+    document.getElementById("brightValue").textContent =
+        brightness.value;
+
+    document.getElementById("contrastValue").textContent =
+        contrast.value;
+
+}
+
+
+// AUTO UPDATE WITHOUT PAGE REFRESH
+function scheduleRender() {
+
+    updateLabels();
+
+    if (!originalImage) return;
+
+    clearTimeout(renderTimer);
+
+    renderTimer = setTimeout(function() {
+        createArt();
+    }, 150);
+
+}
+
+
+[dotSize, spacing, brightness, contrast].forEach(input => {
+
+    input.addEventListener("input", scheduleRender);
+
+});
+
+
+// CREATE DOT ART
+function createArt() {
+
+    if (!originalImage) {
+        alert("Please upload a photo first.");
+        return;
+    }
+
+    artworkReady = false;
+    downloadBtn.disabled = true;
+
+    statusText.textContent = "Creating Dot Art...";
+
+    setTimeout(function() {
+
+        try {
+
+            const maxSide = 1000;
+
+            const scale = Math.min(
+                1,
+                maxSide / Math.max(
+                    originalImage.naturalWidth,
+                    originalImage.naturalHeight
+                )
+            );
+
+            const w = Math.max(
+                1,
+                Math.round(originalImage.naturalWidth * scale)
+            );
+
+            const h = Math.max(
+                1,
+                Math.round(originalImage.naturalHeight * scale)
+            );
+
+            canvas.width = w;
+            canvas.height = h;
+
+            const temp = document.createElement("canvas");
+
+            temp.width = w;
+            temp.height = h;
+
+            const tctx = temp.getContext("2d", {
+                willReadFrequently: true
+            });
+
+            tctx.drawImage(originalImage, 0, 0, w, h);
+
+            const pixels = tctx.getImageData(
+                0, 0, w, h
+            ).data;
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+
+            const size = Number(dotSize.value);
+            const gap = Number(spacing.value);
+            const step = size + gap;
+
+            const bright = Number(brightness.value) / 100;
+            const cont = Number(contrast.value) / 100;
+
+            for (let y = step / 2; y < h; y += step) {
+
+                for (let x = step / 2; x < w; x += step) {
+
+                    const px = Math.min(w - 1, Math.floor(x));
+                    const py = Math.min(h - 1, Math.floor(y));
+
+                    const i = (py * w + px) * 4;
+
+                    let r = pixels[i];
+                    let g = pixels[i + 1];
+                    let b = pixels[i + 2];
+
+                    r = (r - 128) * cont + 128;
+                    g = (g - 128) * cont + 128;
+                    b = (b - 128) * cont + 128;
+
+                    r = Math.max(0, Math.min(255, r * bright));
+                    g = Math.max(0, Math.min(255, g * bright));
+                    b = Math.max(0, Math.min(255, b * bright));
+
+                    const gray =
+                        0.299 * r +
+                        0.587 * g +
+                        0.114 * b;
+
+                    const value = gray < 128 ? 0 : 255;
+
+                    ctx.fillStyle =
+                        "rgb(" + value + "," +
+                        value + "," + value + ")";
+
+                    ctx.beginPath();
+
+                    ctx.arc(
+                        x,
+                        y,
+                        size / 2,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.fill();
+
+                }
+
+            }
+
+            artworkReady = true;
+            downloadBtn.disabled = false;
+
+            statusText.textContent = "Dot Art Created Successfully!";
+
+        } catch(error) {
+
+            console.error(error);
+
+            statusText.textContent =
+                "Could not create artwork. Try smaller settings.";
+
+        }
+
+    }, 30);
+
+}
+
+
+// CREATE BUTTON
+createBtn.addEventListener("click", createArt);
+
+
+// DOWNLOAD CLICK - SHOW PIXEL OPTIONS
+downloadBtn.addEventListener("click", function() {
+
+    if (!artworkReady) {
+        alert("Please create your Dot Art first.");
+        return;
+    }
+
+    settingsBox.style.display = "block";
+
+    settingsBox.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+});
+
+
+// FINAL DOWNLOAD AT SELECTED RESOLUTION
+document.getElementById("confirmDownload")
+.addEventListener("click", function() {
+
+    if (!artworkReady || !originalImage) return;
+
+    const selected = resolution.value;
+
+    let maxSide;
+
+    if (selected === "original") {
+
+        maxSide = Math.min(
+            3000,
+            Math.max(
+                originalImage.naturalWidth,
+                originalImage.naturalHeight
+            )
+        );
+
+    } else {
+
+        maxSide = Number(selected);
+
+    }
+
+    const ratio = maxSide / Math.max(
+        originalImage.naturalWidth,
+        originalImage.naturalHeight
+    );
+
+    const w = Math.max(
+        1,
+        Math.round(originalImage.naturalWidth * ratio)
+    );
+
+    const h = Math.max(
+        1,
+        Math.round(originalImage.naturalHeight * ratio)
+    );
+
+    statusText.textContent = "Preparing Download...";
+
+    setTimeout(function() {
+
+        try {
+
+            const output = document.createElement("canvas");
+
+            output.width = w;
+            output.height = h;
+
+            const outCtx = output.getContext("2d");
+
+            outCtx.fillStyle = "#ffffff";
+            outCtx.fillRect(0, 0, w, h);
+
+            // Scale existing Dot Art to requested resolution
+            outCtx.drawImage(canvas, 0, 0, w, h);
+
+            output.toBlob(function(blob) {
+
+                if (!blob) {
+                    alert("Download failed. Try a smaller resolution.");
+                    statusText.textContent = "Download failed.";
+                    return;
+                }
+
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+
+                link.href = url;
+                link.download =
+                    "Krishna-Web-Studio-Dot-Art-" +
+                    w + "x" + h + ".png";
+
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                setTimeout(function() {
+                    URL.revokeObjectURL(url);
+                }, 30000);
+
+                statusText.textContent =
+                    "Downloaded: " + w + " × " + h + " pixels";
+
+            }, "image/png");
+
+        } catch(error) {
+
+            console.error(error);
+
+            alert("Unable to download at this size. Try 1000 pixels.");
+
+            statusText.textContent = "Download failed.";
+
+        }
+
+    }, 50);
+
+});
+
+
+updateLabels();
+
+</script>
+
+</body>
+</html>
